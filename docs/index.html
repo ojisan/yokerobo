@@ -766,16 +766,7 @@
       font-size: 1rem;
       flex-shrink: 0;
     }
-
-    /* SD ユーザー向け別枠 */
-    .sd-section {
-      border: 1px solid rgba(255, 152, 0, 0.35);
-      border-radius: 12px;
-      padding: 28px 28px 8px;
-      margin-bottom: 48px;
-      background: rgba(255, 152, 0, 0.04);
-    }
-
+    
     .sd-section-label {
       font-size: 0.85rem;
       letter-spacing: 0.08em;
@@ -940,14 +931,8 @@
           <div class="start-card-note">動かすには EEPROM（CAT24M01WI または 24FC256）も必要です。</div>
           <a class="start-card-guide" href="https://zenn.dev/tarosay/articles/urb-block-v1-3-assembly" target="_blank">
             <img src="images/urb-block-v1.3-360.webp" alt="URB Block v1.3 基板" width="270" height="360">
-            <span>
-              <span class="start-card-guide-title">URB Block v1.3 基板の<br>組み立て方</span>
-              <span class="start-card-guide-sub">Zenn の記事を開く ?</span>
-            </span>
           </a>
-          <div class="start-card-from">
-            <a href="https://wakayamarb.org" target="_blank">Wakayama.rb</a> 発
-          </div>
+          
         </div>
 
       </div>
@@ -1082,167 +1067,6 @@
       <div class="tool-sketch">スケッチ不要</div>
       <div class="tool-arrow" style="color:var(--orange);">→</div>
     </a>
-  </section>
-
-  <!-- デモ一覧 -->
-  <section>
-    <div class="section-title">デモページ一覧</div>
-    <div class="demo-grid">
-
-      <!-- Echo Test (available) -->
-      <a class="demo-card available" href="echo.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon green">&#128257;</div>
-          <div>
-            <div class="demo-title">Echo Test</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          16 バイトを UIAPduino に送信してそのままエコーバックを受け取る
-          基本動作確認ページ。Feature Report / Input Report の
-          双方向通信と 1 秒ごとのカウンターを確認できます。
-        </div>
-        <div class="demo-sketch">Sketch: WebHIDTest.ino</div>
-      </a>
-
-      <!-- Keyboard Practice (available) -->
-      <a class="demo-card available" href="keyboard.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon">&#9000;</div>
-          <div>
-            <div class="demo-title">Keyboard Practice</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          UIAPduino をキーボード HID として使い、文字入力・カーソル移動・
-          Backspace・Enter・Home キーを段階的に練習できるチュートリアル。
-          5 ステップで基本操作をマスターできます。
-        </div>
-        <div class="demo-sketch">Sketch: KeyboardPractice.ino</div>
-      </a>
-
-      <!-- Keyboard Practice 2 (available) -->
-      <a class="demo-card available" href="keyboard2.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon">&#128256;</div>
-          <div>
-            <div class="demo-title">Keyboard Practice 2</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          Practice 1 と同じ 5 ステップを <strong>switch 文</strong>で書き直す練習。
-          1 回書き込めばブラウザからステップを自由に切り替えて何度でも実行できます。
-        </div>
-        <div class="demo-sketch">Sketch: KeyboardSwitch.ino</div>
-      </a>
-
-
-      <!-- Mouse Practice (available) -->
-      <a class="demo-card available" href="mouse.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon">&#128433;</div>
-          <div>
-            <div class="demo-title">Mouse Practice</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          HID マウスの基本操作を固定座標で練習するページ。
-          クリック・四角形頂点クリック・ドラッグ・円ドラッグを、
-          .ino に座標を埋め込む形で段階的に確認できます。
-        </div>
-        <div class="demo-sketch">Sketch: MousePractice.ino</div>
-      </a>
-
-      <!-- Mouse Practice 2 (available) -->
-      <a class="demo-card available" href="mouse2.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon">&#127922;</div>
-          <div>
-            <div class="demo-title">Mouse Practice 2</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          ブラウザからマウス位置を受け取る発展版。
-          C++ のクラスの学習もできます。
-          HID コンソールにも対応しました。
-        </div>
-        <div class="demo-sketch">Sketch: MousePractice2.ino</div>
-      </a>
-
-      <!-- Maze Solver (available) -->
-      <a class="demo-card available" href="maze-solver.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon">&#127993;</div>
-          <div>
-            <div class="demo-title">Maze Solver</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          ブラウザが 15×15 の迷路を管理し、UIAPduino が WebHID 経由で
-          自律的に解くプラクティス。<code>solveMaze()</code> に
-          右手法・DFS・BFS などのアルゴリズムを実装して挑戦しよう。
-          ゴール到達で次の迷路へ自動スライド遷移します。
-        </div>
-        <div class="demo-sketch">Sketch: MazeSolver.ino</div>
-      </a>
-
-      <!-- Snake Game (available) -->
-      <a class="demo-card available" href="snake.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon green">&#127854;</div>
-          <div>
-            <div class="demo-title">Snake Solver</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          UIAPduino が 16×16 の盤面で岩を避けながら指定ステップ数伸び続けるプラクティス。
-          レベルが上がるごとに岩が3個増え、BFS 最大空間優先アルゴリズムで生き残れ。
-        </div>
-        <div class="demo-sketch">Sketch: SnakeSolver.ino</div>
-      </a>
-
-      <!-- Rock Dodge (available) -->
-      <a class="demo-card available" href="rock-dodge.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon orange">&#129704;</div>
-          <div>
-            <div class="demo-title">Rock Dodge</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          落下してくる岩をよけながら得点アイテムを拾うプラクティス。
-          安全な場所にいるだけではノルマ未達でゲームオーバー。
-          壁の中の高得点をどこまで狙うか、その判断がスコアを決めます。
-        </div>
-        <div class="demo-sketch">Sketch: RockDodge.ino</div>
-      </a>
-
-      <!-- Snake VS (available) -->
-      <a class="demo-card available" href="snake-vs.html" target="_blank">
-        <div class="demo-card-header">
-          <div class="demo-icon green">&#127918;</div>
-          <div>
-            <div class="demo-title">Snake VS</div>
-            <span class="demo-tag ready">公開中</span>
-          </div>
-        </div>
-        <div class="demo-desc">
-          UIAPduino のアルゴリズムが CPU と陣地を取り合う対戦スネーク。
-          CPU 5段ラダーを3本勝負で勝ち上がれ。
-          最大空間優先では Lv4 のボロノイに勝てません。
-        </div>
-        <div class="demo-sketch">Sketch: SnakeVS.ino</div>
-      </a>
-
-    </div>
   </section>
 
   <!-- 通信の流れ -->
