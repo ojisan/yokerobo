@@ -1,0 +1,298 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #faf7ef;
+  color: #193a32;
+  font: 16px/1.7 system-ui, sans-serif;
+}
+/* いちばん上の白い帯（ロゴとサイトの名前） */
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8rem 1.2rem;
+  background: white;
+  border-bottom: 1px solid #d3e0da;
+}
+.site-bar { flex-wrap: wrap; row-gap: .4rem; }
+.brand { display: flex; align-items: center; gap: .75rem; color: inherit; font-weight: bold; text-decoration: none; white-space: nowrap; }
+.brand img { width: 36px; height: 36px; }
+.site-bar nav a { color: #092f34; font-size: 14px; text-underline-offset: 4px; }
+/* トップページの下: 「はじめての書き込み」と「プログラム集のURLを受け取った方は…」を左右に並べる（見本の配置） */
+.utility { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; color: #092f34; }
+.utility > * { border-top: 1px solid #bfd0cc; padding: 13px 0; }
+.utility p { margin: 5px 0 0; font-size: 14px; }
+.utility h3, .utility summary { font-size: 16px; margin: 0; font-weight: 700; }
+.utility summary { cursor: pointer; }
+.utility ol { padding-left: 1.5em; font-size: 15px; }
+.utility li + li { margin-top: 8px; }
+@media (max-width: 720px) {
+  .utility { grid-template-columns: 1fr; gap: 0; }
+}
+main { margin: auto; padding: 2.5rem 1.2rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.3; margin: 0 0 .8rem; }
+.page-head { margin: -1.2rem 0 .8rem; font-size: .95rem; }
+/* 見出しの下の小さな説明（.json の subtitle） */
+.subtitle { margin: -.4rem 0 1rem; color: #44564e; }
+/* トップページの濃い青緑の帯（見出し・説明・ロゴの絵） */
+/* 字は Segoe UI（日本語は Yu Gothic UI）。system-ui のままだと、ブラウザごとに違う字になるため、はっきり指定する */
+.hero { background: #082f35; color: #f3fcf6; overflow: hidden; font-family: "Segoe UI", "Yu Gothic UI", sans-serif; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 25px;
+  padding: clamp(40px, 4.8vw, 74px) 1.2rem;
+}
+.hero h1 { font-size: clamp(34px, 4.8vw, 68px); font-weight: 700; line-height: 1.24; letter-spacing: -.055em; margin: 0; }
+.hero h1 em { color: #ffaa38; font-style: normal; }
+/* まとまりのページとパスワードのページは、見出し（まとまりの名前）全体を橙にする */
+.page-group .hero h1 { color: #ffaa38; }
+.hero .lead { max-width: 42em; margin: 19px 0 0; color: #e1efeb; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.9; }
+.visual {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 246px;
+  background-image: radial-gradient(#428082 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.visual::before, .visual::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 73%;
+  height: 70%;
+  border: 1px solid #397476;
+  transform: skewY(-9deg);
+}
+.visual::after { width: 90%; height: 42%; transform: skewY(9deg); }
+.visual img { width: clamp(130px, 14vw, 204px); filter: drop-shadow(0 12px 18px #001f27); transform: rotate(-7deg); }
+@media (max-width: 720px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 0; padding-block: 35px; }
+  .visual { grid-row: 1; min-height: 80px; margin-bottom: 20px; }
+  .visual img { width: 72px; }
+  .visual::before, .visual::after { width: 36%; }
+}
+h2 { margin: 0 0 .6rem; font-size: 1.3rem; }
+h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
+p { margin: .6rem 0; }
+a { color: #146754; text-underline-offset: .2em; }
+section {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  border-top: 4px solid #267763;
+  border-radius: .5rem;
+  background: white;
+}
+.program {
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid #d3e0da;
+}
+.program:first-of-type { border-top: 0; padding-top: 0; }
+.description, dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: .6rem 0; }
+dt { font-weight: bold; }
+dd { margin: 0; }
+label { display: block; margin-bottom: .3rem; }
+input, button {
+  max-width: 100%;
+  padding: .55rem .85rem;
+  font: inherit;
+  border: 1px solid #68877c;
+  border-radius: .4rem;
+}
+button { background: #146754; color: white; cursor: pointer; }
+button:disabled { background: #fbe2bd; color: #6b5530; cursor: default; }
+.status { min-height: 1.7em; }
+.ok { color: #146754; font-weight: bold; }
+.warn { color: #8a5a00; }
+.err { color: #b3261e; }
+.env-warn {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 2px solid #c98a00;
+  border-radius: .5rem;
+  background: #fff6dc;
+  color: #4d3600;
+}
+.env-warn strong { font-size: 1.05rem; }
+.env-warn p { margin: .4rem 0 0; }
+.howto { margin-top: 1rem; }
+.howto summary { cursor: pointer; font-weight: bold; }
+.howto ol { padding-left: 1.4rem; }
+.qr svg { display: block; width: min(16rem, 100%); height: auto; }
+.qr-link { display: flex; gap: .5rem; align-items: flex-start; margin-top: .8rem; }
+.qr-link code {
+  flex: 1;
+  min-width: 0;
+  padding: .55rem .85rem;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  background: #f3f7f5;
+  border: 1px solid #d3e0da;
+  border-radius: .4rem;
+}
+.qr-link button { flex: none; display: flex; padding: .55rem; }
+/* トップページ: 「公開プログラム集」と、まとまりごとのカード。押すとまとまりのページが開く（見本の形と配色）
+   カード: 上の段に（写真と）見出し・本数・小さな説明、下の段にボタンを幅いっぱい */
+.list-head { font-size: clamp(24px, 2.5vw, 33px); letter-spacing: -.04em; margin: 0 0 14px; color: #092f34; }
+/* カードの幅は中身に合わせる（余白で横に伸ばさない）。増えたら折り返して並べる */
+.group-tiles { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1rem; margin: 0 0 1.5rem; }
+.group-tiles > .group-tile { width: fit-content; max-width: 100%; }
+.group-tile {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  color: #092f34;
+  text-decoration: none;
+  background: white;
+  border: 1px solid #bfd0cc;
+  border-radius: 12px;
+  scroll-margin: 1rem;
+}
+.group-tile.with-thumb { grid-template-columns: 80px 1fr; }
+.group-tile .thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 6px; }
+.group-tile:focus-visible { outline: 3px solid #e59a31; outline-offset: 4px; }
+/* 見出しの字は Segoe UI の Black（いちばん太い字）。system-ui や 750 のままだと、ブラウザごとに違う字・太さになるため、はっきり指定する */
+.group-tile .tile-title { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; font-size: 29px; font-weight: 900; line-height: 1.2; }
+.group-tile .count { margin-left: 12px; font: 600 14px monospace; color: #007b7e; white-space: nowrap; }
+.group-tile .meta { margin: 7px 0 0; font-size: 15px; }
+.group-tile .go {
+  grid-column: 1 / -1;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #ffaa38;
+  color: #10343a;
+  font-weight: 650;
+  text-align: center;
+}
+.group-tile:hover .go { background: #ffba59; color: #10343a; }
+.group-tile.targeted { border-color: #007b7e; box-shadow: 0 0 0 2px #007b7e inset; }
+
+/* プログラムをタイルにして並べる（パスワード付きのページ・まとまりのページ） */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.tiles > .program {
+  margin: 0;
+  padding: 1rem;
+  border: 2px solid #d3e0da;
+  border-radius: .5rem;
+}
+.tiles > .program.selectable { cursor: pointer; }
+.tiles > .program.selectable:hover { border-color: #8fb3a6; }
+.tiles > .program.selected { border-color: #267763; box-shadow: 0 0 0 2px #267763 inset; }
+.tiles > .program:focus-visible { outline: 3px solid #146754; outline-offset: 2px; }
+
+/* スケッチソース（欄のまわりはこのサイトの緑系、文字の色は Arduino IDE 2 の明るい配色） */
+.src { margin-top: 1.5rem; }
+.src-wrap { border: 1px solid #d3e0da; border-radius: 6px; overflow: hidden; }
+.src-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .5rem;
+  padding: 0 8px;
+  background: #f3f7f5;
+  border-bottom: 1px solid #d3e0da;
+}
+.src-tabs { display: flex; flex: 1 1 12rem; min-width: 0; overflow-x: auto; }
+.src-tabs, .src-code { scrollbar-width: thin; scrollbar-color: #b9cdc5 #f3f7f5; }
+.src-tab {
+  padding: 8px 16px;
+  font-size: .8rem;
+  color: #5b736a;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+.src-tab:hover { color: #193a32; }
+.src-tab.active { color: #146754; background: white; border-bottom-color: #267763; }
+.src-actions { display: flex; flex: none; gap: 6px; padding: 4px 0; margin-left: auto; }
+.src-btn {
+  padding: 4px 10px;
+  font-size: .75rem;
+  color: #146754;
+  background: white;
+  border: 1px solid #b9cdc5;
+  border-radius: 4px;
+  transition: background .15s;
+}
+.src-btn:hover { background: #e6efeb; }
+.src-code {
+  margin: 0;
+  padding: 16px;
+  max-height: 460px;
+  overflow: auto;
+  background: white;
+}
+.src-code code {
+  font-family: Consolas, 'Cascadia Code', 'Courier New', monospace;
+  font-size: .95rem;
+  line-height: 1.6;
+  white-space: pre;
+  color: #343d41;
+}
+.sk-comment  { color: #545a5a; }
+.sk-keyword  { color: #006367; }
+.sk-char     { color: #006367; }
+.sk-control  { color: #4e6000; }
+.sk-preproc  { color: #4e6000; }
+.sk-func     { color: #973c00; }
+.sk-string   { color: #00484b; }
+.sk-number   { color: #00484b; }
+.sk-constant { color: #00484b; }
+footer { margin: auto; padding: 0 1.2rem 2rem; font-size: .9rem; color: #44564e; }
+
+/* 公開のまとまりのページ（group/）: トップページを参考にした見た目 */
+.visual img.photo { border-radius: 10px; object-fit: cover; aspect-ratio: 4 / 3; }
+.page-group .tiles { gap: 1rem; }
+.page-group .tiles > .program {
+  padding: 15px;
+  color: #092f34;
+  background: white;
+  border: 1px solid #bfd0cc;
+  border-radius: 12px;
+}
+.page-group .tiles > .program.selectable:hover { border-color: #7fa9a3; }
+.page-group .tiles > .program.selected { border-color: #007b7e; box-shadow: 0 0 0 2px #007b7e inset; }
+.page-group .tiles > .program h3 { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.page-group .writer button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #ffaa38;
+  color: #10343a;
+  font-weight: 650;
+}
+.page-group .writer button:hover:not(:disabled) { background: #ffba59; color: #10343a; }
+.page-group .writer button:disabled { background: #fbe2bd; color: #6b5530; }
+.page-group .src h3 { font-size: 16px; font-weight: 700; color: #092f34; }
+.page-group .src-wrap { border-color: #bfd0cc; }
+.page-group .howto { margin-top: 1.5rem; padding-top: 13px; border-top: 1px solid #bfd0cc; color: #092f34; }
+.page-group .howto summary { font-size: 16px; font-weight: 700; }
+
+/* パスワード付きのページ（open/）: 上の .page-group に加えて、パスワードの欄と QR コードの欄をカードの見た目にする */
+.page-open section {
+  margin: 0 0 1.5rem;
+  padding: 15px 20px;
+  color: #092f34;
+  background: white;
+  border: 1px solid #bfd0cc;
+  border-radius: 12px;
+}
+.page-open section h2 { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; font-size: 20px; font-weight: 700; }
+.page-open #unlock button,
+.page-open #qr-copy { border: 0; border-radius: 6px; background: #ffaa38; color: #10343a; font-weight: 650; }
+.page-open #unlock button:hover:not(:disabled),
+.page-open #qr-copy:hover { background: #ffba59; color: #10343a; }
+.page-open #unlock button:disabled { background: #fbe2bd; color: #6b5530; }
+.page-open #bundle { margin-bottom: 1.5rem; }
+[hidden] { display: none !important; }

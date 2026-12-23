@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "groups": [
+    {
+      "folder": "example",
+      "title": "Lchika",
+      "programs": [
+        {
+          "sketch": "example",
+          "name": "Lchika",
+          "description": "Pin2のLEDが500msごとにON/OFFします。",
+          "info": [
+            [
+              "作った人",
+              "Etsuo Okuyama"
+            ]
+          ],
+          "board": "uiapduino-ch32v003",
+          "bin": "example.bin",
+          "size": 3680,
+          "sha256": "3728fe6f7c85b8b18b4bf2d2290b2da996ac47b69a5b8b778476097ed039e807"
+        }
+      ]
+    },
+    {
+      "folder": "UIAPrubyEeVmQ1AdUsTmPpEv",
+      "title": "公開プログラム",
+      "programs": [
+        {
+          "sketch": "UIAPrubyEeVmQ1AdUsTmPpEv",
+          "name": "URB_block",
+          "description": "URB block labでよけロボのプログラムを作成するための補助ブログラム",
+          "info": [
+            [
+              "作った人",
+              "JF3RGS"
+            ]
+          ],
+          "board": "uiapduino-ch32v003",
+          "bin": "UIAPrubyEeVmQ1AdUsTmPpEv.bin",
+          "size": 15112,
+          "sha256": "1d02d682ec2f6ea3b32d0ed51638e5853846b2c7ecad5d0082374f32bdbf49b3"
+        }
+      ]
+    }
+  ]
+}

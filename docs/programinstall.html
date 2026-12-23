@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UIAPduino プログラム集</title>
+  <!-- X などでリンクしたときのカード（スクリプトを動かさずに読まれるので、どのページも同じカード） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UIAPduino プログラム集">
+  <meta property="og:title" content="UIAPduino プログラム集">
+  <meta property="og:description" content="実験も、電子工作も。使いたいプログラムを選んで、ブラウザからその場で書き替えられます。Arduino IDEのインストールもコンパイルも不要です。">
+  <meta property="og:url" content="https://tarosay.github.io/uiapduino-programs/">
+  <meta property="og:image" content="https://tarosay.github.io/uiapduino-programs/icons/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="UIAPduino プログラム集 ブラウザからマイコンに書き込み">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+  <header class="site-bar">
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="36" height="36">UIAPduino プログラム集</a>
+    <nav><a href="#guide">使い方</a></nav>
+  </header>
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>いつものChromebookで、<br><em>UIAPduino</em>に書き込む。</h1>
+        <p class="lead">実験も、電子工作も。使いたいプログラムを選んで、ブラウザからその場で書き替えられます。Arduino IDEのインストールもコンパイルも不要です。</p>
+      </div>
+      <div class="visual" aria-hidden="true"><img src="icons/icon-512.png" alt=""></div>
+    </div>
+  </div>
+  <main>
+    <div id="env-slot"></div>
+
+    <h2 class="list-head">公開プログラム集</h2>
+    <div id="groups">
+      <p id="list-status" role="status">読み込んでいます…</p>
+    </div>
+
+    <div class="utility">
+      <details id="guide">
+        <summary>はじめての書き込み</summary>
+        <ol>
+          <li>WebHID対応のChromeまたはEdgeでプログラム集を開きます。</li>
+          <li>UIAPduinoのボタンを押したまま、データ通信対応のUSBケーブルで端末に接続し、すぐにボタンを離します。</li>
+          <li>「UIAPduino に書き込む」を押し、機器の一覧から「32V003」を選びます。</li>
+          <li>「書き込みが完了しました」と表示されると、プログラムが動き始めます。</li>
+        </ol>
+      </details>
+      <aside>
+        <p>プログラム集のURLを受け取った方は、そのURLを開いてください。</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/tarosay/uiapduino-programs">GitHub リポジトリ</a>
+    — サイトのプログラムは MIT License です。
+  </footer>
+
+  <script type="module">
+    import { loadGroups } from './lib/public-programs.js';
+    import { showEnvWarning } from './lib/env-check.js';
+
+    // 見出しの下に出す
+    showEnvWarning(document.getElementById('env-slot'));
+
+    // 上の帯の「使い方」を押したとき（URL が #guide のときも）、「はじめての書き込み」を開く
+    const openGuide = () => { if (location.hash === '#guide') document.getElementById('guide').open = true; };
+    document.querySelector('.site-bar nav a').addEventListener('click', () => { document.getElementById('guide').open = true; });
+    window.addEventListener('hashchange', openGuide);
+    openGuide();
+
+    const box = document.getElementById('groups');
+    const listStatus = document.getElementById('list-status');
+
+    function el(tag, className, text) {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    // URL の #<フォルダ名> のタイルまでスクロールし、枠の色を変えて分かるようにする。
+    // タイルはスクリプトで後から作るので、ブラウザの「# の位置へ飛ぶ」が効かない。ここで飛ばす。
+    function jumpToHash() {
+      let name = '';
+      try { name = decodeURIComponent(location.hash.replace(/^#/, '')); } catch { name = ''; }
+      for (const t of box.querySelectorAll('.group-tile.targeted')) t.classList.remove('targeted');
+      if (!name) return;
+      const tile = [...box.querySelectorAll('.group-tile')].find(t => t.id === name);
+      if (!tile) return;
+      tile.classList.add('targeted');
+      tile.scrollIntoView({ block: 'center' });
+    }
+
+    async function main() {
+      // 見出しごとにタイルを 1 つ並べる。押すと、そのまとまりのページ（group/?id=<フォルダ名>）が開く
+      let groups;
+      try {
+        groups = await loadGroups('');
+      } catch (e) {
+        listStatus.textContent = 'プログラムの一覧を読み込めませんでした。時間をおいて開き直してください。';
+        listStatus.className = 'err';
+        return;
+      }
+      if (groups.length === 0) {
+        listStatus.textContent = '現在、準備中です。';
+        return;
+      }
+
+      listStatus.remove();
+      const tiles = el('div', 'group-tiles');
+      for (const g of groups) {
+        const a = el('a', 'group-tile');
+        a.id = g.folder;
+        a.href = 'group/?id=' + encodeURIComponent(g.folder);
+        // 写真は、.json で指定したときだけ出す。無いときは写真の場所を詰める
+        if (g.image) {
+          a.classList.add('with-thumb');
+          const img = el('img', 'thumb');
+          img.src = 'programs/' + g.image;
+          img.alt = '';
+          img.loading = 'lazy';
+          a.append(img);
+        }
+        const text = el('div', 'tile-text');
+        const head = el('div', 'tile-title', g.title);
+        head.append(el('span', 'count', `${g.programs.length}本`));
+        text.append(head);
+        if (g.subtitle) text.append(el('p', 'meta', g.subtitle));
+        a.append(text, el('span', 'go', '公開プログラムを見る'));
+        tiles.append(a);
+      }
+      box.append(tiles);
+      jumpToHash();
+      window.addEventListener('hashchange', jumpToHash);
+    }
+
+    main();
+  </script>
+</body>
+</html>

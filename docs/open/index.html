@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>UIAPduino プログラム集</title>
+  <!-- X などでリンクしたときのカード（スクリプトを動かさずに読まれるので、どのページも同じカード） -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UIAPduino プログラム集">
+  <meta property="og:title" content="UIAPduino プログラム集">
+  <meta property="og:description" content="実験も、電子工作も。使いたいプログラムを選んで、ブラウザからその場で書き替えられます。Arduino IDEのインストールもコンパイルも不要です。">
+  <meta property="og:image" content="https://tarosay.github.io/uiapduino-programs/icons/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="UIAPduino プログラム集 ブラウザからマイコンに書き込み">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+</head>
+<body class="page-group page-open">
+  <header class="site-bar">
+    <a class="brand" href="../"><img src="../icons/icon-192.png" alt="" width="36" height="36">UIAPduino プログラム集</a>
+    <nav><a href="../">UIAPduino プログラム集のトップへ</a></nav>
+  </header>
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <!-- 開く前は「プログラム集」。パスワードで開いたら、まとまりの見出しと小さな説明に差し替える -->
+        <h1 id="hero-title">プログラム集</h1>
+        <p id="hero-sub" class="lead" hidden></p>
+      </div>
+      <div class="visual" aria-hidden="true"><img src="../icons/icon-512.png" alt=""></div>
+    </div>
+  </div>
+  <main>
+    <div id="env-slot"></div>
+
+    <section id="gate">
+      <h2>パスワードを入力</h2>
+      <!-- 入力欄に name を付けない。スクリプトが動かずにフォームが送られても、パスワードが URL に載らないようにするため -->
+      <form id="unlock" action="#" autocomplete="off">
+        <label for="password">パスワード</label>
+        <input id="password" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button id="open" type="submit">開く</button>
+      </form>
+      <p id="message" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div id="bundle" hidden>
+      <div id="programs"></div>
+    </div>
+
+    <section id="qr" hidden>
+      <h2>このページの QR コード</h2>
+      <div id="qr-image" class="qr"></div>
+      <div class="qr-link">
+        <code id="qr-url"></code>
+        <button id="qr-copy" type="button" aria-label="URL をコピー" title="URL をコピー">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+          </svg>
+        </button>
+      </div>
+      <p id="qr-copy-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="../">UIAPduino プログラム集のトップへ</a>
+  </footer>
+
+  <script type="module">
+    import { ID_PATTERN, BundleError, decryptBundle } from '../lib/bundle-crypto.js';
+    import { createHowTo } from '../lib/program-card.js';
+    import { appendProgramTiles } from '../lib/program-tiles.js';
+    import { showEnvWarning } from '../lib/env-check.js';
+    import { createQrSvg } from '../lib/qrcode.js';
+
+    // 見出し「プログラム集」の下に出す
+    showEnvWarning(document.getElementById('env-slot'));
+
+    const $ = id => document.getElementById(id);
+    const id = new URLSearchParams(location.search).get('id') || '';
+    const validId = ID_PATTERN.test(id);
+    let opened = false;
+
+    // URL の #password=… を読む。# の後ろはサーバーへ送られない。
+    // URLSearchParams は「+」を空白に変えるので使わず、decodeURIComponent で読む。
+    function takePasswordFromHash() {
+      const hash = location.hash.replace(/^#/, '');
+      if (!hash) return '';
+      let password = '';
+      for (const part of hash.split('&')) {
+        if (!part.startsWith('password=')) continue;
+        try { password = decodeURIComponent(part.slice('password='.length)); } catch { password = ''; }
+        break;
+      }
+      // 読んだら、アドレス欄から # の後ろを消す
+      history.replaceState(null, '', location.pathname + location.search);
+      return password;
+    }
+
+    function say(text, kind) {
+      $('message').textContent = text;
+      $('message').className = 'status' + (kind ? ' ' + kind : '');
+    }
+
+    const URL_PROBLEM = 'このURLのプログラムは見つかりません。受け取ったURLをもう一度確かめてください。';
+
+    // 暗号化したデータは先に読んでおく（中身はパスワードが無いと読めない）
+    const filePromise = !validId ? Promise.resolve(null) :
+      fetch('data/' + id + '.json', { cache: 'no-cache' })
+        .then(res => res.ok ? res.json() : null)
+        .catch(() => null);
+
+    filePromise.then(file => { if (!file && !opened) say(URL_PROBLEM, 'err'); });
+
+    $('unlock').addEventListener('submit', event => {
+      event.preventDefault();
+      const input = $('password');
+      const password = input.value;
+      input.value = '';
+      tryOpen(password);
+    });
+
+    let busy = false;
+    async function tryOpen(password) {
+      if (opened || busy || !password) return;
+      busy = true;
+      const input = $('password');
+      $('open').disabled = true;
+      input.disabled = true;
+      say('確かめています…');
+      try {
+        const file = await filePromise;
+        if (!file) { say(URL_PROBLEM, 'err'); return; }
+        let bundle;
+        try {
+          bundle = await decryptBundle(file, password, id);
+        } catch (e) {
+          if (e instanceof BundleError && e.code === 'decrypt') {
+            // AES-GCM では「パスワード違い」と「データの書き換え」を区別できない
+            say('パスワードが違います。もう一度入力してください。正しいパスワードでも開けないときは、URLとパスワードを配った人に知らせてください。', 'err');
+          } else if (e instanceof BundleError && e.code === 'format') {
+            say(URL_PROBLEM, 'err');
+          } else {
+            say('データが壊れているため開けません。URLとパスワードを配った人に知らせてください。', 'err');
+          }
+          return;
+        }
+        opened = true;
+        show(bundle, password);
+      } finally {
+        busy = false;
+        if (!opened) {
+          $('open').disabled = false;
+          input.disabled = false;
+          input.focus();
+        }
+      }
+    }
+
+    // URL にパスワードが付いていれば、入力を待たずに開く
+    tryOpen(takePasswordFromHash());
+
+    function show(bundle, password) {
+      $('gate').hidden = true;
+      // 見出しと小さな説明は、上の濃い青緑の帯に出す
+      if (bundle.title) $('hero-title').textContent = bundle.title;
+      if (bundle.subtitle) {
+        $('hero-sub').textContent = bundle.subtitle;
+        $('hero-sub').hidden = false;
+      }
+      const box = $('programs');
+      appendProgramTiles(box, bundle.programs.map(p => ({
+        entry: p, program: { name: p.name, board: p.board, bytes: p.bytes }, sources: p.sources,
+      })), { sourceOpen: bundle.sourceOpen });
+      box.append(createHowTo());
+      $('bundle').hidden = false;
+      showQr(password);
+    }
+
+    // このページへのリンク（#password= 付き）の QR コード
+    function showQr(password) {
+      const link = location.origin + location.pathname + '?id=' + encodeURIComponent(id) +
+        '#password=' + encodeURIComponent(password);
+      try {
+        $('qr-image').replaceChildren(createQrSvg(link, 'このページを開く QR コード'));
+        $('qr').hidden = false;
+      } catch {
+        // 長すぎて QR コードにできないときは出さない
+        return;
+      }
+      $('qr-url').textContent = link;
+      $('qr-copy').addEventListener('click', async () => {
+        const status = $('qr-copy-status');
+        try {
+          await navigator.clipboard.writeText(link);
+          status.textContent = 'コピーしました';
+          status.className = 'status ok';
+        } catch {
+          // クリップボードに書けないときは、URL を選んだ状態にして手でコピーしてもらう
+          getSelection().selectAllChildren($('qr-url'));
+          status.textContent = 'コピーできませんでした。選んだ URL を Ctrl+C でコピーしてください。';
+          status.className = 'status err';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
