@@ -86,7 +86,7 @@
 
     .header-links a:hover { opacity: 1; }
 
-    /* 「UIAPduino を手に入れたら」— 基板を持った人が最初に選ぶ区画 */
+    /* 「UIAPduino を手に入れたら」? 基板を持った人が最初に選ぶ区画 */
     .start-box {
       margin-top: 22px;
       max-width: 700px;
@@ -136,10 +136,6 @@
     .start-btn-icon {
       height: 32px; width: auto; flex: none; display: block;
       filter: drop-shadow(0 1px 2px rgba(0,0,0,0.25));
-    }
-    .start-card.xcratch  .start-btn {
-      background: linear-gradient(135deg, #0b8e69 0%, #16c495 50%, #7fe7c4 100%);
-      color: #04352a;
     }
     .start-card.urbblock .start-btn {
       background: linear-gradient(135deg, #ff7043 0%, #ffa726 50%, #ffd54f 100%);
@@ -196,7 +192,6 @@
     }
 
     /* 色の根拠: Xcratch 上の UIAPduino ブロックの色 / URB Block Lab の「和歌山有田＝みかん」 */
-    .start-card.xcratch  { --start-accent: #0fbd8c; }
     .start-card.urbblock { --start-accent: #ff7a3d; }
 
     /* 既に自分の機材が分かっている人向け。従来の導線をそのまま残す */
@@ -285,7 +280,7 @@
     }
 
     .about-card ul li::before {
-      content: '›';
+      content: '?';
       position: absolute;
       left: 0;
       color: var(--accent);
@@ -548,7 +543,7 @@
     }
 
     .flow-arrow .fa-line::after {
-      content: '▶';
+      content: '?';
       position: absolute;
       right: -2px;
       top: -7px;
@@ -931,23 +926,6 @@
     <div class="start-box">
       <div class="start-heading">UIAPduino を手に入れたら</div>
       <div class="start-cards">
-
-        <div class="start-card xcratch">
-          <a class="start-card-hit"
-             href="https://xcratch.github.io/editor/?extension=https://tarosay.github.io/scratch3-uiapduino/uiapduino.mjs"
-             target="_blank" aria-label="Xcratch + UIAPduino を開く"></a>
-          <div class="start-card-title">Xcratch + UIAPduino</div>
-          <div class="start-btn">
-            <img class="start-btn-icon" src="images/UIAPduinoBlock-256.png" alt="" width="256" height="213">
-            <span>ブロックをならべて<br>UIAPduino を動かそう！</span>
-          </div>
-          <div class="start-card-desc">
-            インストール不要、Chrome / Edge で開くだけ。
-          </div>
-          <div class="start-card-note">Arduino IDE は要りません。</div>
-          <div class="start-card-from">CoderDojo和歌山有田 発</div>
-        </div>
-
         <div class="start-card urbblock">
           <a class="start-card-hit" href="uiapruby-block.html" target="_blank"
              aria-label="URB Block Lab を開く"></a>
@@ -964,7 +942,7 @@
             <img src="images/urb-block-v1.3-360.webp" alt="URB Block v1.3 基板" width="270" height="360">
             <span>
               <span class="start-card-guide-title">URB Block v1.3 基板の<br>組み立て方</span>
-              <span class="start-card-guide-sub">Zenn の記事を開く ↗</span>
+              <span class="start-card-guide-sub">Zenn の記事を開く ?</span>
             </span>
           </a>
           <div class="start-card-from">
@@ -974,8 +952,7 @@
 
       </div>
       <div class="start-sublinks">
-        <a href="#sd-section" class="start-sublink">▼ UIAPduino SD をお使いの方へ</a>
-        <a href="uiapruby-ee.html" target="_blank" class="start-sublink">▼ UIAPruby EEPROM をお使いの方へ</a>
+       <a href="uiapruby-ee.html" target="_blank" class="start-sublink">▼ UIAPruby EEPROM をお使いの方へ</a>
       </div>
     </div>
     <div class="header-links">
@@ -993,7 +970,7 @@
 </header>
 
 <div id="browser-warn" class="browser-warn" style="max-width:900px;margin:16px auto 0;">
-  ⚠️ このサイトは <strong>Chrome</strong> または <strong>Edge</strong> でのみ動作します。<br>
+  ?? このサイトは <strong>Chrome</strong> または <strong>Edge</strong> でのみ動作します。<br>
   WebHID API は Firefox・Safari では利用できません。<strong>Chrome / Edge</strong> で開き直してください。
 </div>
 
@@ -1082,7 +1059,7 @@
       </div>
       <div class="tool-desc">
         UIAPduino の WebHID 通信を <strong>Web Serial API</strong> 経由で仮想 COM ポートへ中継するブリッジ。
-        com0com で作った COM ペア（例: COM8 ↔ COM9）を使い、Arduino IDE シリアルモニタ／シリアルプロッタ・
+        com0com で作った COM ペア（例: COM8 ? COM9）を使い、Arduino IDE シリアルモニタ／シリアルプロッタ・
         TeraTerm・Python・C# などの外部アプリと UIAPduino をシリアル通信感覚でつなげます。
       </div>
       <div class="tool-sketch">com0com / Web Serial</div>
@@ -1375,7 +1352,7 @@
             ツールチェーン（コンパイラ・書き込みツール）が一緒にダウンロードされます。
           </div>
           <div class="step-note">
-            <span class="step-note-icon">ℹ️</span>
+            <span class="step-note-icon">??</span>
             インストールには数分かかる場合があります（コンパイラは約 350MB）。
           </div>
         </div>
@@ -1420,7 +1397,7 @@
             </tbody>
           </table>
           <div class="step-note">
-            <span class="step-note-icon">ℹ️</span>
+            <span class="step-note-icon">??</span>
             キーボード・マウス HID を使うスケッチでも、WebHID でログを表示するため
             <strong>必ず Keyboard+Mouse+WebHID</strong> を選んでください。
             Keyboard+Mouse のみでは HID Console へのログ出力ができません。
@@ -1454,14 +1431,14 @@
             </div>
           </div>
           <div class="step-note step-warn" style="margin-top:12px;">
-            <span class="step-note-icon">⚠️</span>
+            <span class="step-note-icon">??</span>
             <span>
               Arduino IDE の書き込みボタンを押してから、すばやく USB を接続してください。
               IDE が「デバイスが見つかりません」とタイムアウトする前に接続する必要があります。
             </span>
           </div>
           <div class="step-note" style="margin-top:8px;">
-            <span class="step-note-icon">ℹ️</span>
+            <span class="step-note-icon">??</span>
             <span>
               書き込みが完了すると UIAPduino は自動的に再起動し、通常の HID デバイスとして認識されます。
               USB を抜き差しする必要はありません。
@@ -1482,7 +1459,7 @@
             <strong>接続</strong> を押してください。
           </div>
           <div class="step-note">
-            <span class="step-note-icon">ℹ️</span>
+            <span class="step-note-icon">??</span>
             WebHID API は <strong>Chrome / Edge のみ</strong> 対応しています。
             Firefox・Safari では動作しません。また、<strong>HTTPS または localhost</strong>
             環境が必要です（このサイトは GitHub Pages で HTTPS 配信されています）。
@@ -1493,77 +1470,7 @@
     </div>
   </section>
 
-  <!-- UIAPduino SD ユーザー向け -->
-  <div class="sd-section" id="sd-section">
-    <div class="sd-section-label">UIAPduino SD をお使いの方</div>
-    <a class="tool-card" href="sd-file.html" target="_blank">
-      <div class="tool-card-left">
-        <div class="demo-icon orange" style="width:44px;height:44px;font-size:1.3rem;">&#128190;</div>
-        <div>
-          <div class="tool-title">SD Filemanager</div>
-          <span class="demo-tag ready">公開中</span>
-        </div>
-      </div>
-      <div class="tool-desc">
-        WebHID コマンドプロトコルで SD カードのファイルを読み書き。
-        一覧取得・テキスト書き込み・読み込み・削除をブラウザから操作できます。
-      </div>
-      <div class="tool-sketch">Sketch: WebHID_SD.ino</div>
-      <div class="tool-arrow">→</div>
-    </a>
-    <a class="tool-card" href="midi-to-midb.html" target="_blank" style="border-left-color:#9c27b0;margin-top:12px;">
-      <div class="tool-card-left">
-        <div class="demo-icon" style="width:44px;height:44px;font-size:1.3rem;background:rgba(156,39,176,0.1);border-color:rgba(156,39,176,0.2);">&#127925;</div>
-        <div>
-          <div class="tool-title">MIDI → MIDB Converter</div>
-          <span class="demo-tag ready">公開中</span>
-        </div>
-      </div>
-      <div class="tool-desc">
-        <code>.mid</code> ファイルをドラッグすると SAM2695 に垂れ流せる <code>.midb</code> に変換。
-        CH32V003 側は <code>delay()</code> + <code>Serial.write()</code> だけで MIDI 再生できます。
-        変換はブラウザ内完結。
-      </div>
-      <div class="tool-sketch">SAM2695 / SDmin.h</div>
-      <div class="tool-arrow">→</div>
-    </a>
-    <div class="tool-card-ruby" id="uiapruby-section">
-      <a href="uiapruby.html" target="_blank"
-         style="position:absolute;inset:0;z-index:1;border-radius:10px;" aria-label="URB Lab を開く"></a>
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px;">
-        <div style="flex:1;min-width:0;">
-          <div class="ruby-catchphrase">数百円から始めるRuby電子工作</div>
-          <div style="font-size:0.81rem;color:#888;line-height:1.6;margin-top:6px;">
-            <strong style="color:#b39ddb;">URB Lab</strong> —
-            コンポーネント選択で .ino をダウンロード。Ruby構文でUIAPduinoを制御。ブラウザでコンパイル、WebHIDでSDカードへ転送。<br>
-            <a href="https://wakayamarb.org" target="_blank"
-               style="color:#b39ddb;text-decoration:none;position:relative;z-index:2;">Wakayama.rb</a>
-            コミュニティ発のオープンソースプロジェクト。
-          </div>
-        </div>
-        <img src="images/WakayamarbLOGO.png" alt="Wakayama.rb"
-             style="width:62px;height:45px;object-fit:contain;flex-shrink:0;opacity:0.9;">
-      </div>
-      <pre style="font-family:'Consolas','Cascadia Code',monospace;font-size:0.78rem;color:#a5d6a7;background:rgba(0,0,0,0.28);border-radius:6px;padding:10px 14px;margin:0 0 12px;line-height:1.65;overflow-x:auto;white-space:pre;"># LED をRubyで点滅
-led = GPIO.new(2, GPIO::OUT)
-loop do
-  led.toggle; sleep(0.2)
-end</pre>
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div class="ruby-tags">
-          <span class="ruby-tag">GPIO</span>
-          <span class="ruby-tag">PWM</span>
-          <span class="ruby-tag">ADC</span>
-          <span class="ruby-tag">Q16.8演算</span>
-          <span class="ruby-tag">@ruby/prism</span>
-          <span class="ruby-tag">TinyVM</span>
-          <span class="demo-tag ready" style="font-size:0.71rem;">公開中</span>
-        </div>
-        <span class="ruby-arrow">→</span>
-      </div>
-    </div>
-  </div>
-
+ 
 
 </main>
 
