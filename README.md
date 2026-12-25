@@ -4,7 +4,8 @@
 インストールもアカウントも要りません。Chrome か Edge で開くだけです。
 
  **サイト URL**: https://tarosay.github.io/uiap-hid-web/
-を基本によけロボが動くようにしました。tarosayさんありがとうございました。
+を基本によけロボが動くようにしました。
+このような素晴らしい開発環境を提供くださったtarosayさんありがとうございました。
 
 
 ### URB EE Lab ? 保存先を I2C EEPROM に替えた版
@@ -302,24 +303,10 @@ UIAPduino 側の `hid.WaitAvailable()` がこれを検出して処理を開始�
 ```
 docs/                           ← GitHub Pages のルート
   index.html                    ← ポータルページ（デモ一覧・WebHID 解説）
-  echo.html                     ← Echo Test デモ
-  keyboard.html                 ← Keyboard Practice（コメント外し形式）
-  keyboard2.html                ← Keyboard Practice 2（switch 文形式）
-  mouse.html                    ← Mouse Practice（固定座標）
-  mouse2.html                   ← Mouse Practice 2（GetPos / Hid クラス）
-  maze-solver.html              ← Maze Solver（迷路探索アルゴリズムの練習）
-  snake.html                    ← Snake Solver（経路探索アルゴリズムの練習）
-  rock-dodge.html               ← Rock Dodge（リスクとリターンの判断）
-  snake-vs.html                 ← Snake VS（対戦アルゴリズム / vs CPU・2P 対戦）
-  hid-console.html              ← HID Console（デバッグ / ユーティリティ）
-  hid-graph.html                ← HID Graph（数値のグラフ化と CSV 保存）
-  hid-serial-bridge.html        ← HID-Serial Bridge（com0com 経由シリアル中継）
-  hid-test.html                 ← HID 接続チェック（ボタン 1 つの簡易チェック。requestDevice / open / getDevices と判定）
-  sd-file.html                  ← SD Filemanager（SD カードファイル管理）
-  midi-to-midb.html             ← MIDI → MIDB Converter（SAM2695 用）
   uiapruby.html                 ← URB Lab（コンポーネント選択式 Ruby → URB1 コンパイラ + TinyVM 実行環境）
   uiapruby-ee.html              ← URB EE Lab（保存先が I2C EEPROM の版。NeoPixel / UART / EEPROM 変数ビューア / ファーム書き込み）
   uiapruby-block.html           ← URB Block Lab（Blockly でブロックを組む子ども向けの入口。.rb で保存 / 読み込み、?rb= でギャラリーから開く）
+  programinstall.html           ← URB Block Labでよけロボのプログラムを作るための補助プログラムをインストール
   lib/
     prism/                      ← @ruby/prism WASM（Ruby の AST 解析）
     blockly/                    ← Blockly 一式（Apache-2.0。圧縮済みファイルをそのまま同梱）
@@ -332,6 +319,18 @@ docs/                           ← GitHub Pages のルート
       blockBin.js               ← URB Block Lab 専用ファーム 1 本（tools/build-block-bin.mjs が生成）
       rv003usb_reader.js        ← ブートローダから Flash を読み出して照合する（フラッシャから読み出し部分だけ写したもの。MIT）
       knownBins.js              ← これまでに配ったファームのハッシュ一覧（tools/gen-known-bins.mjs が生成）
+    board.js
+    bundle-crypto.js
+    env-check.js
+    higlight.js
+    program-card.js
+    program-tiltles.js
+    public-programs.js
+    qrcode.js
+    source-viewer.js
+    writer.js
+    zip.js
+ 
   favicon.svg                   ← 全ページ共通ファビコン
   images/
     com0com.jpg                 ← com0com Setup GUI スクリーンショット
@@ -342,6 +341,7 @@ docs/                           ← GitHub Pages のルート
     urb_block_banner.png        ← URB Block Lab の SNS リンクカード画像（og:image、1734×907）
     urbgallery.png              ← URB ギャラリーの絵（384px 版を URB Block Lab のギャラリー案内で使用）
     UIAPDuinoICON.png           ← UIAPduino のアイコン（256px 版も同梱）
+    yokerobo.JPG                ← よけロボの絵図
   sketches/                     ← スケッチ置き場（Arduino IDE 風サブフォルダ）
     WebHIDTest/
       WebHIDTest.ino            ← Echo Test スケッチ（16 バイト Feature Report）
