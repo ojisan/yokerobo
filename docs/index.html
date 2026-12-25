@@ -1019,7 +1019,75 @@
     </a>  
   </section>    
       
+  <!-- ツール -->
+  <section>
+    <div class="section-title">デバッグ / ユーティリティ</div>
+    <a class="tool-card" href="hid-console.html" target="_blank">
+      <div class="tool-card-left">
+        <div class="demo-icon green" style="width:44px;height:44px;font-size:1.3rem;">&#128220;</div>
+        <div>
+          <div class="tool-title">HID Console</div>
+          <span class="demo-tag ready">公開中</span>
+        </div>
+      </div>
+      <div class="tool-desc">
+        UIAPduino の <code>hid.Print()</code> / <code>hid.Println()</code> 出力をブラウザでリアルタイムモニタ。
+        DEC / HEX / ASCII で任意データを送信して <code>hid.Recv()</code> で受け取れます。
+        スケッチ開発中のデバッグ・動作確認に幅広く使えます。
+      </div>
+      <div class="tool-sketch">Sketch: HidPrint.ino</div>
+      <div class="tool-arrow">→</div>
+    </a>
+    <a class="tool-card" href="hid-graph.html" target="_blank" style="border-left-color:#9085e9;margin-top:12px;">
+      <div class="tool-card-left">
+        <div class="demo-icon purple" style="width:44px;height:44px;font-size:1.3rem;">&#128200;</div>
+        <div>
+          <div class="tool-title">HID Graph</div>
+          <span class="demo-tag ready">公開中</span>
+        </div>
+      </div>
+      <div class="tool-desc">
+        UIAPduino の <code>hid.Print()</code> / <code>hid.Println()</code> で出した数値を、リアルタイムでグラフにします。
+        値ごとに段を分けて描くので、大きさの違う値もいっしょに見られます。
+        式で速度・加速度の段を足したり、記録を CSV で保存したりできます。
+      </div>
+      <div class="tool-sketch">Sketch: HidGraph.ino</div>
+      <div class="tool-arrow" style="color:#9085e9;">→</div>
+    </a>
+    <a class="tool-card" href="hid-serial-bridge.html" target="_blank" style="border-left-color:var(--accent);margin-top:12px;">
+      <div class="tool-card-left">
+        <div class="demo-icon" style="width:44px;height:44px;font-size:1.3rem;">&#128204;</div>
+        <div>
+          <div class="tool-title">HID-Serial Bridge</div>
+          <span class="demo-tag ready">公開中</span>
+        </div>
+      </div>
+      <div class="tool-desc">
+        UIAPduino の WebHID 通信を <strong>Web Serial API</strong> 経由で仮想 COM ポートへ中継するブリッジ。
+        com0com で作った COM ペア（例: COM8 ? COM9）を使い、Arduino IDE シリアルモニタ／シリアルプロッタ・
+        TeraTerm・Python・C# などの外部アプリと UIAPduino をシリアル通信感覚でつなげます。
+      </div>
+      <div class="tool-sketch">com0com / Web Serial</div>
+      <div class="tool-arrow" style="color:var(--accent);">→</div>
+    </a>
 
+    <a class="tool-card" href="hid-test.html" target="_blank" style="border-left-color:var(--orange);margin-top:12px;">
+      <div class="tool-card-left">
+        <div class="demo-icon orange" style="width:44px;height:44px;font-size:1.3rem;">&#128269;</div>
+        <div>
+          <div class="tool-title">HID 接続チェック</div>
+          <span class="demo-tag ready">公開中</span>
+        </div>
+      </div>
+      <div class="tool-desc">
+        基板がつながらないときに、<strong>どこで止まっているか</strong>を切り分けるページ。
+        WebHID の対応・許可済みの機器・選択ダイアログが出るかを順に確かめ、
+        機器の ID とエラーの内容をそのまま表示します。
+      </div>
+      <div class="tool-sketch">スケッチ不要</div>
+      <div class="tool-arrow" style="color:var(--orange);">→</div>
+    </a>
+  </section>
   <!-- 通信の流れ -->
   <section class="flow-section">
     <div class="section-title">WebHID 通信の流れ</div>
