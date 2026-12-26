@@ -1,1 +1,91 @@
-<img src="images/yokerobo-circuit.JPG" alt="よけロボ v1.0 基板" width="860" height="640">
+<dialog id="viewer">
+  <div class="stage" id="stage">
+    <img id="targetImg" src="images/yokerobo-circuit.JPG" alt="拡大画像">
+  </div>
+  <button type="button" id="closeBtn">閉じる</button>
+</dialog>
+
+<style>
+  dialog#viewer {
+    border: none;
+    padding: 0;
+    width: 90vw;
+    height: 85vh;
+    max-width: none;
+    background: #111;
+  }
+  .stage {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+  }
+  #targetImg {
+    max-width: 100%;
+    max-height: 100%;
+    transform-origin: center center;
+    user-select: none;
+    cursor: grab;
+  }
+  #targetImg.dragging {
+    cursor: grabbing;
+  }
+</style>
+
+<script>
+  const viewer = document.getElementById('viewer');
+  const stage = document.getElementById('stage');
+  const img = document.getElementById('targetImg');
+
+  let scale = 1, tx = 0, ty = 0;
+  let dragging = false, startX = 0, startY = 0;
+
+  function applyTransform() {
+    img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+  }
+
+  function openImage(src) {
+    scale = 1; tx = 0; ty = 0;
+    img.src = src;
+    applyTransform();
+    viewer.showModal();
+  }
+
+  stage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    scale = Math.min(8, Math.max(1, scale * factor));
+    if (scale === 1) { tx = 0; ty = 0; }
+    applyTransform();
+  }, { passive: false });
+
+  img.addEventListener('pointerdown', (e) => {
+    if (scale <= 1) return;
+    dragging = true;
+    startX = e.clientX - tx;
+    startY = e.clientY - ty;
+    img.classList.add('dragging');
+    img.setPointerCapture(e.pointerId);
+  });
+
+  img.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    tx = e.clientX - startX;
+    ty = e.clientY - startY;
+    applyTransform();
+  });
+
+  img.addEventListener('pointerup', () => {
+    dragging = false;
+    img.classList.remove('dragging');
+  });
+
+  img.addEventListener('dblclick', () => {
+    scale = 1; tx = 0; ty = 0;
+    applyTransform();
+  });
+
+  document.getElementById('closeBtn').addEventListener('click', () => viewer.close());
+</script>
