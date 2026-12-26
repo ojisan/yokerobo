@@ -1,6 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作業指示書</title>
+  <style>
+    /* 全体の基本設定 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f4f6f8;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
 
+    /* ヘッダー（タイトルと管理情報） */
+    header {
+      border-bottom: 3px solid #0056b3;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    h1 {
+      font-size: 24px;
+      color: #0056b3;
+    }
+    .meta-table {
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .meta-table th, .meta-table td {
+      border: 1px solid #ccc;
+      padding: 4px 10px;
+      text-align: left;
+    }
+    .meta-table th {
+      background-color: #f0f4f8;
+    }
 
+    /* 準備物・安全注意事項エリア */
+    .overview-box {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .box {
+      flex: 1;
+      min-width: 280px;
+      padding: 15px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    .box-tools {
+      background-color: #f9fbfd;
+    }
+    .box-caution {
+      background-color: #fff8f6;
+      border-color: #f5c6cb;
+    }
+    .box h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #ddd;
+    }
+    .box-caution h2 {
+      color: #c82333;
+      border-bottom-color: #f5c6cb;
+    }
+    .box ul {
+      padding-left: 20px;
+      font-size: 14px;
+    }
 
+    /* 作業ステップ（左に写真・図、右に説明） */
+    .step-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      page-break-inside: avoid; /* 印刷時にステップの途中で改ページされるのを防ぐ */
+    }
+    .step-header {
+      background-color: #0056b3;
+      color: #fff;
+      padding: 8px 15px;
+      font-weight: bold;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-number {
+      background: #fff;
+      color: #0056b3;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .step-body {
+      display: flex;
+      padding: 15px;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .step-image {
+      flex: 0 0 45%; /* 画像エリアの幅を45%に固定 */
+      text-align: center;
+    }
+    .step-image img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #eee;
+      border-radius: 4px;
+    }
+    .caption {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+    }
+    .step-text {
+      flex: 1;
+      font-size: 15px;
+    }
+    .step-text p {
+      margin-bottom: 10px;
+    }
+    .point-box {
+      background-color: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 8px 12px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
 
+    /* スマホ画面など狭い画面での表示調整 */
+    @media (max-width: 650px) {
+      .step-body {
+        flex-direction: column;
+      }
+      .step-image {
+        flex: none;
+        width: 100%;
+      }
+    }
 
+    /* 印刷用の最適化設定 */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
 
+<div class="container">
+  <!-- ヘッダー -->
+  <header>
+    <div>
+      <h1>作業指示書：よけロボの組み立て手順</h1>
+      <p style="font-size: 14px; color: #666; margin-top: 4px;">対象機種 / 型番：よけロボ V1.0</p>
+    </div>
+    <table class="meta-table">
+      
+    </table>
+  </header>
+
+  <!-- 準備物と注意事項 -->
+  <div class="overview-box">
+    <div class="box box-tools">
+      <h2>使用工具・部品</h2>      <ul>
+        <li>はんだこて × 1</li>
+        <li>やに入りはんだ(1mm) × 1</li>
+        <li>プラスドライバー（#2） × 1</li>
+        <li>ニッパ × 1</li>
+        <li>基板ユニット × 1</li>
+        <li>電解コンデンサ C5 × 1個</li>
+        <li>コネクタCN2,CN5 × 2個</li>
+        <li>EEPROM IC2 × 1個</li>
+        <li>スイッチ SW2 × 1個</li>
+        <li>モータユニット × 2個</li>
+        <li>BATケース × 1個</li>
+        <li>超音波センサー × 1個</li>
+        <li>M3 ビス（長さ8mm） × 4本</li>
+        <li>M3 ビス（長さ25mm） × 4本</li>
+        <li>M3 ナット × 11本</li>
+        <li>樹脂スペーサ（長さ30mm） × 2本</li>
+        <li>樹脂部品(前輪) × 1個</li>
+        <li>樹脂部品(モータ取り付けブラケット) × 1個</li>
+      </ul>
+    </div>
+    <div class="box box-caution">
+      <h2>安全・作業上の注意</h2>
+      <ul>
+        <li>はんだこては熱いのでやけどに注意</li>
+        <li>リード線をニッパで切断する時は飛散防止のため必ずリード線を保持して切断すること</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ステップ 1 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 1</span>
+      <span>EEPROM IC2の取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <!-- 画像パスを書き換えて使用してください -->
+        <img src="images/step1.jpg" alt="基板の配置図">
+        <p class="caption">図1：IC2の向き</p>
+      </div>
+      <div class="step-text">
+        <p>IC2 の切り欠きの方向と基板のIC2搭載位置(〇印)を合わせて、ICリードを基板の穴にゆっくりと挿入して８か所はんだ付け</p>
+        <p>IC2が浮いたりリードが途中で曲がっていないか確認してください。</p>        <div class="point-box">
+          <strong>ポイント：</strong> IC2の向きを逆に入れてはんだ付けすると大きな手戻りが発生するので必ず図1の方向を合わせてください。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ステップ 2 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 2</span>
+      <span>スイッチの取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step2.jpg" alt="スイッチの取り付け">
+        <p class="caption">図2：スイッチの取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>スイッチを基板に搭載して３か所はんだ付け</p>
+        <p>スイッチの浮きがないことを確認したら、図2のようにスイッチのOFFの方向にスライドさせてください。</p>
+      </div>
+    </div>
+  </section>
+  <!-- ステップ 3 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 3</span>
+      <span>コネクタの取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step3.jpg" alt="コネクタの取り付け">
+        <p class="caption">図3：コネクタの取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>4ピンおよび5ピンのコネクタをそれぞれCN2とCN5に入れてはんだ付け</p>
+        <p>まず1ピンをはんだ付けして全体の浮きや傾きががないことを確認したら残りのピンをはんだ付け</p>
+      </div>
+    </div>
+  </section>
+  <!-- ステップ 4 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 4</span>
+      <span>電解コンデンサC5の取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step4.jpg" alt="電解コンデンサC5の取り付け">
+        <p class="caption">図4：電解コンデンサC5の取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>リード線の足の長い方を＋側に差し込み、2ヶ所はんだ付け</p>
+        <p>全体の浮きがないことを確認すること</p>
+      </div>
+    </div>
+  </section>  
+  <!-- ステップ 5 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 5</span>
+      <span>モータユニット組付けブラケットの取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step5.jpg" alt="モータユニット組付けブラケットの取り付け">
+        <p class="caption">図5：モータユニット組付けブラケットの取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>ドライバで左右のモータ取り付け用ブラケットをM3ビス4本(長さ8mm)で取り付ける</p>
+        <p>全体のグラつきがないことを確認して取り付けます。</p>
+        <div class="point-box">
+          <strong>注意：</strong> 手締めでしっかり止まる位置まで締めてください。
+        </div>
+      </div>
+    </div>
+  </section> 
+  <!-- ステップ 6 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 6</span>
+      <span>モータユニットの取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step6.jpg" alt="モータユニットの取り付け">
+        <p class="caption">図6：モータユニットの取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>①モータの線をはんだ付けするために基板のパターン４ヶ所に予備はんだ付け②左右のモータユニットを配線側が内側に来るようにして4ヶ所はんだ付け③左右のモータユニットをM3ビス4本(長さ25mm)でブラケットにねじ締め</p>
+        <p>全体のグラつきがないことを確認して取り付けます。</p>
+        <div class="point-box">
+          <strong>注意：</strong> 黒線が前、赤線が後ろになるようにはんだ付け        </div>
+      </div>
+    </div>
+  </section>  
+  <!-- ステップ 7 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 7</span>
+      <span>BTケース取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step7.jpg" alt="BTケース取り付け">
+        <p class="caption">図7：BTケース取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>①BTケースを配線するために基板のパターン2ヶ所に予備はんだ②BTケースの赤線を基板の＋側に、黒線を-側にはんだ付け③樹脂スペーサ2本(長さ30mm)を基板にナットで取り付け④皿ねじ2本(長さ8mm)でBTケースを樹脂スペーサに取り付け</p>
+        <p>全体のグラつきがないことを確認して取り付けます。</p>
+        <div class="point-box">
+          <strong>注意：</strong>赤線を＋に黒線を-に接続すること        </div>
+      </div>
+    </div>
+  </section> 
+ <!-- ステップ 8 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 8</span>
+      <span>前輪および後輪の取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step8.jpg" alt="前輪および後輪の取り付け">
+        <p class="caption">図8：前輪および後輪の取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>①樹脂部品(前輪)にナットをはめ込む②M3ビス(長さ8mm)で樹脂部品(前輪)を基板に取り付け③後輪2個を左右のモータユニットにはめ込む</p>
+        <p>全体のグラつきがないことを確認して取り付けます。</p>
+      </div>
+    </div>
+  </section>  
+<!-- ステップ 9 -->
+  <section class="step-card">
+    <div class="step-header">
+      <span class="step-number">STEP 9</span>
+      <span>超音波センサーの取り付け</span>
+    </div>
+    <div class="step-body">
+      <div class="step-image">
+        <img src="images/step9.jpg" alt="超音波センサーの取り付け">
+        <p class="caption">図9：超音波センサーの取り付け</p>
+      </div>
+      <div class="step-text">
+        <p>前面の4ピンコネクタに超音波センサーを取り付ける</p>
+        <p>しっかりとピンをコネクタの奥まで差し込むこと</p>
+      </div>
+    </div>
+  </section>                                                                 
+  <!-- ステップを追加する場合は <section class="step-card"> ? </section> をコピーして増やします -->
+
+</div>
+
+</body>
+</html>
