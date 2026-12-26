@@ -1,23 +1,17 @@
-<dialog id="viewer">
-  <div class="stage" id="stage">
-    <img id="targetImg" src="images/yokerobo-circuit.JPG" alt="拡大画像">
-  </div>
-  <button type="button" id="closeBtn">閉じる</button>
-</dialog>
-
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
 <style>
-  dialog#viewer {
-    border: none;
-    padding: 0;
-    width: 90vw;
-    height: 85vh;
-    max-width: none;
-    background: #111;
-  }
-  .stage {
-    width: 100%;
+  html, body {
+    margin: 0;
     height: 100%;
+    background: #111;
     overflow: hidden;
+  }
+  #stage {
+    width: 100vw;
+    height: 100vh;
     display: grid;
     place-items: center;
     touch-action: none;
@@ -33,9 +27,13 @@
     cursor: grabbing;
   }
 </style>
+</head>
+<body>
+  <div id="stage">
+    <img id="targetImg" src="images/yokerobo-circuit.JPG" alt="回路図">
+  </div>
 
 <script>
-  const viewer = document.getElementById('viewer');
   const stage = document.getElementById('stage');
   const img = document.getElementById('targetImg');
 
@@ -44,13 +42,6 @@
 
   function applyTransform() {
     img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-  }
-
-  function openImage(src) {
-    scale = 1; tx = 0; ty = 0;
-    img.src = src;
-    applyTransform();
-    viewer.showModal();
   }
 
   stage.addEventListener('wheel', (e) => {
@@ -86,6 +77,8 @@
     scale = 1; tx = 0; ty = 0;
     applyTransform();
   });
-
-  document.getElementById('closeBtn').addEventListener('click', () => viewer.close());
 </script>
+</body>
+</html>
+
+    
