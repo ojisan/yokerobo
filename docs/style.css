@@ -296,3 +296,17 @@ footer { margin: auto; padding: 0 1.2rem 2rem; font-size: .9rem; color: #44564e;
 .page-open #unlock button:disabled { background: #fbe2bd; color: #6b5530; }
 .page-open #bundle { margin-bottom: 1.5rem; }
 [hidden] { display: none !important; }
+/* 画像の拡大*/
+.step-img {
+  cursor: pointer;
+  max-width: 500px;
+  overflow: hidden;
+  width: 100%;
+}
+.step-img img {
+  height: auto;
+  transition: transform .6s ease; /* ゆっくり変化させる */
+}
+.step-img:hover img {
+  transform: scale(1.2); /* 拡大 */
+}

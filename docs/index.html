@@ -958,45 +958,6 @@
 </div>
 
 <main>
-
-  <!-- About -->
-  <section>
-    <div class="section-title">このサイトについて</div>
-    <div class="about-grid">
-
-      <div class="about-card">
-        <h3>&#128268; WebHID とは</h3>
-        <p>
-          WebHID API は Chrome / Edge で使える Web 標準 API です。
-          USB HID デバイスをブラウザから直接制御でき、
-          ドライバのインストールは不要です。
-        </p>
-        <ul>
-          <li>HTTPS（または localhost）環境が必要</li>
-          <li>Feature Report でデバイスへデータ送信</li>
-          <li>Input Report でデバイスからデータ受信</li>
-          <li>USB Low Speed: 1パケット最大 8 バイト</li>
-        </ul>
-      </div>
-
-      <div class="about-card">
-        <h3>&#9889; UIAPduino について</h3>
-        <p>
-          UIAPduino は CH32V003 を使った HID 対応マイコンボードです。
-          Arduino IDE で開発でき、キーボード・マウス・WebHID 通信を同時に使えます。
-        </p>
-        <ul>
-          <li>VID: 0x1209 / PID: 0xD004</li>
-          <li>EP1: マウス（4 バイト、10ms）</li>
-          <li>EP2: キーボード（8 バイト、10ms）</li>
-          <li>EP3: WebHID TX（8 バイト、10ms）</li>
-          <li>EP0: WebHID RX（Feature Report 最大 32 バイト）</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-  
   <section>
   <!-- yokeroboを動かす準備　-->
   <div class="section-title">よけロボを動かす準備</div>
@@ -1082,78 +1043,6 @@
       <div class="tool-sketch">スケッチ不要</div>
       <div class="tool-arrow" style="color:var(--orange);">→</div>
     </a>
-  </section>
-  <!-- 通信の流れ -->
-  <section class="flow-section">
-    <div class="section-title">WebHID 通信の流れ</div>
-    <div class="flow-box">
-
-      <p style="font-size:0.83rem; color:#999; margin-bottom:20px; line-height:1.6;">
-        UIAPduino は USB HID デバイスとして動作し、ドライバなしで Chrome/Edge と通信します。<br>
-        送信方向によって使う USB エンドポイントが異なります。
-      </p>
-
-      <div style="margin-bottom:20px;">
-        <div style="font-size:0.75rem; color:var(--accent); margin-bottom:8px; letter-spacing:0.05em;">
-          Web → UIAPduino（送信）
-        </div>
-        <div class="flow-row">
-          <div class="flow-node">
-            <div class="fn-label">JavaScript</div>
-            <div class="fn-name">sendFeatureReport()</div>
-          </div>
-          <div class="flow-arrow">
-            <div>EP0 Control Transfer</div>
-            <div class="fa-line"></div>
-            <div>最大 32 bytes</div>
-          </div>
-          <div class="flow-node">
-            <div class="fn-label">Firmware</div>
-            <div class="fn-name">usb_handle_user_data()</div>
-          </div>
-          <div class="flow-arrow">
-            <div>関数呼び出し</div>
-            <div class="fa-line"></div>
-            <div></div>
-          </div>
-          <div class="flow-node">
-            <div class="fn-label">Arduino Sketch</div>
-            <div class="fn-name">WebHID.recv()</div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div style="font-size:0.75rem; color:var(--green); margin-bottom:8px; letter-spacing:0.05em;">
-          UIAPduino → Web（受信）
-        </div>
-        <div class="flow-row">
-          <div class="flow-node">
-            <div class="fn-label">Arduino Sketch</div>
-            <div class="fn-name">WebHID.send()</div>
-          </div>
-          <div class="flow-arrow">
-            <div>EP3 Interrupt IN</div>
-            <div class="fa-line"></div>
-            <div>8 bytes / 10ms</div>
-          </div>
-          <div class="flow-node">
-            <div class="fn-label">Firmware ISR</div>
-            <div class="fn-name">usb_handle_user_in_request()</div>
-          </div>
-          <div class="flow-arrow">
-            <div>イベント発火</div>
-            <div class="fa-line"></div>
-            <div></div>
-          </div>
-          <div class="flow-node">
-            <div class="fn-label">JavaScript</div>
-            <div class="fn-name">inputreport イベント</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
   </section>
 
   <!-- 使い方 -->
@@ -1285,25 +1174,6 @@
         </div>
       </div>
 
-      <!-- Step 6 -->
-      <div class="step">
-        <div class="step-num">6</div>
-        <div class="step-body">
-          <div class="step-title">Chrome / Edge でデモページを開いて接続する</div>
-          <div class="step-desc">
-            書き込みが完了したら、<strong>Chrome</strong> または <strong>Edge</strong> でデモページを開きます。<br>
-            「デバイスを選択して接続」ボタンをクリックすると接続ダイアログが表示されます。<br>
-            <strong>UIAPduino WebHID</strong>（または UIAPduino KBD+Mouse+Web）を選択して
-            <strong>接続</strong> を押してください。
-          </div>
-          <div class="step-note">
-            <span class="step-note-icon">??</span>
-            WebHID API は <strong>Chrome / Edge のみ</strong> 対応しています。
-            Firefox・Safari では動作しません。また、<strong>HTTPS または localhost</strong>
-            環境が必要です（このサイトは GitHub Pages で HTTPS 配信されています）。
-          </div>
-        </div>
-      </div>
 
     </div>
   </section>
