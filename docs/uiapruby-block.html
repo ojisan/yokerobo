@@ -4416,6 +4416,8 @@ function rubyString(s) {
 }
 F['urb_show_text'] = b => `puts ${rubyString(b.getFieldValue('TEXT'))}\n`;
 
+F['urb_puts_value'] = b => `puts ${varName(b.getFieldValue('VAR'))}\n`;
+
 F['urb_show_number'] = b => `puts ${varName(b.getFieldValue('VAR'))}\n`;
 
 
