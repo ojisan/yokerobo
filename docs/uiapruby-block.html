@@ -912,6 +912,7 @@
     </block>
     <block type="urb_show_number"></block>
     <block type="urb_show_text"></block>
+    <block type="urb_puts_value"></block>
   </category>
   <category name="入出力" colour="#2b9fe0">
     <block type="urb_digital_write"></block>
@@ -2956,6 +2957,14 @@ Blockly.defineBlocksWithJsonArray([
     colour: C_BASIC,
     tooltip: 'ブラウザのコンソールに文字を表示します（puts）。ここに書いた文字だけを表示できます。',
   },
+   {
+    type: 'urb_puts_value',
+    message0: '%1 を puts で表示する',
+    args0: [{ type: 'input_value', name: 'VAL' }],
+    previousStatement: null, nextStatement: null,
+    colour: C_BASIC,
+    tooltip: '変数やセンサーの値をブラウザのコンソールに puts で出力します。',
+  },
   {
     type: 'urb_digital_write',
     message0: 'ピン %1 を %2 にする',
@@ -4406,6 +4415,8 @@ function rubyString(s) {
   return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
 }
 F['urb_show_text'] = b => `puts ${rubyString(b.getFieldValue('TEXT'))}\n`;
+
+F['urb_puts_value'] = b => `puts ${V(b, 'VAL') || '0'}\n`;
 
 F['urb_digital_write'] = b =>
   `${usePin(b.getFieldValue('PIN'), 'OUT')}.${b.getFieldValue('STATE')}\n`;
