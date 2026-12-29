@@ -4417,10 +4417,9 @@ function rubyString(s) {
 F['urb_show_text'] = b => `puts ${rubyString(b.getFieldValue('TEXT'))}\n`;
 
 F['urb_puts_value'] = b => {
-  const val = Blockly.JavaScript.valueToCode(b, 'VAR', Blockly.JavaScript.ORDER_NONE) || '""';
+  const val = F.valueToCode(b, 'VAR', F.ORDER_NONE) || '""';
   return `puts ${val}\n`;
 };
-
 
 F['urb_digital_write'] = b =>
   `${usePin(b.getFieldValue('PIN'), 'OUT')}.${b.getFieldValue('STATE')}\n`;
