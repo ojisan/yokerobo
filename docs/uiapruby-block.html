@@ -4418,8 +4418,6 @@ F['urb_show_text'] = b => `puts ${rubyString(b.getFieldValue('TEXT'))}\n`;
 
 F['urb_puts_value'] = b => `puts ${varName(b.getFieldValue('VAR'))}\n`;
 
-F['urb_show_number'] = b => `puts ${varName(b.getFieldValue('VAR'))}\n`;
-
 
 F['urb_digital_write'] = b =>
   `${usePin(b.getFieldValue('PIN'), 'OUT')}.${b.getFieldValue('STATE')}\n`;
