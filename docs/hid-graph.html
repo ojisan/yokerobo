@@ -2545,7 +2545,23 @@ function flushLine(tAbs) {
   }
   addLine(text, tAbs - rec.t0);
 }
-let warnBuf = []; // 温度・気圧を1行にまとめる一時バッファ
+
+let warnBuf = [];
+let warnTimer = null;
+
+function flushWarn(tAbs) {
+  if (warnBuf.length === 0) return;
+  const lineStr = warnBuf.join(', '); // 2個以上ならカンマ区切り、1個ならそのまま
+  warnBuf = [];
+  warnTimer = null;
+
+  for (const b of new TextEncoder().encode(lineStr)) {
+    lineBytes.push(b);
+  }
+  flushLine(tAbs);
+  $('con-pending').textContent = '';
+  afterRows();
+}
 
 function onInputReport(e) {
   const d = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength);
@@ -2554,12 +2570,12 @@ function onInputReport(e) {
 
   // 1. 従来の puts / print 処理（マーカー 0x50）
   if (d[0] === HID_PRINT_MARKER) {
-    const flags = d[1];
-    if (flags & HID_PRINT_CLEAR) {
-      skipPartial = false;
-      clearRecord();
-      return;
+    if (warnTimer) {
+      clearTimeout(warnTimer);
+      flushWarn(tAbs);
     }
+    const flags = d[1];
+    if (flags & HID_PRINT_CLEAR) { skipPartial = false; clearRecord(); return; }
     for (let i = 2; i < d.length && i < 8; i++) {
       const b = d[i];
       if (b === 0) break;
@@ -2572,30 +2588,24 @@ function onInputReport(e) {
     return;
   }
 
-  // 2. warn 処理（マーカー 0x44, type 0x20, sub 0x02 : Q16.8 下位24bit）
-  if (d[0] === 0x44 && d[1] === 0x20 && d[2] === 0x02 && d.length >= 6) {
-    // d[3]～d[5] を 24bit 符号付き整数として読み取り、256 で割る
+  // 2. warn 処理（マーカー 0x44, type 0x20, sub <= 0x02）
+  if (d[0] === 0x44 && d[1] === 0x20 && d[2] <= 0x02 && d.length >= 6) {
     let raw24 = d[3] | (d[4] << 8) | (d[5] << 16);
-    if (raw24 & 0x800000) raw24 -= 0x1000000; // マイナス値の符号拡張
+    if (raw24 & 0x800000) raw24 -= 0x1000000;
     const val = raw24 / 256;
-
-    // 整数ならそのまま、小数があれば小数第2位まで文字列化
     const valStr = Number.isInteger(val) ? String(val) : val.toFixed(2);
+
     warnBuf.push(valStr);
 
-    // 2つの値（温度・気圧）が揃ったら "温度, 気圧" としてグラフに1行確定
-    if (warnBuf.length >= 2) {
-      const lineStr = warnBuf.join(', ');
-      warnBuf = [];
-      for (const b of new TextEncoder().encode(lineStr)) {
-        lineBytes.push(b);
-      }
-      flushLine(tAbs);
-      $('con-pending').textContent = '';
-      afterRows();
-    }
+    if (warnTimer) clearTimeout(warnTimer);
+    // 300ミリ秒以内に次の warn が来なければ、今ある分だけで確定する
+    warnTimer = setTimeout(() => {
+      flushWarn(performance.now());
+    }, 300);
   }
 }
+
+
 
 // warn 解析用
 //function onInputReport(e) {
@@ -2626,6 +2636,7 @@ function onInputReport(e) {
   // 2. warn パケットの受信（パケット構造を確認するためコンソールに出力）
 //  console.log("RX:", Array.from(d).map(b => b.toString(16).padStart(2, '0')).join(' '));
 //}
+
 // hid.printを使った従来のもの
 //function onInputReport(e) {
 //  const d = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength);
