@@ -2626,7 +2626,7 @@ function onInputReport(e) {
   // 2. warn パケットの受信（パケット構造を確認するためコンソールに出力）
 //  console.log("RX:", Array.from(d).map(b => b.toString(16).padStart(2, '0')).join(' '));
 //}
-
+// hid.printを使った従来のもの
 //function onInputReport(e) {
 //  const d = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength);
 //  if (d.length < 2 || d[0] !== HID_PRINT_MARKER) return;
