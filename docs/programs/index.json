@@ -43,26 +43,6 @@
         }
       ]
     },
-    {
-      "folder": "UIAPrubyEeVmQ1AdUsTmPpEc",
-      "title": "公開プログラム",
-      "programs": [
-        {
-          "sketch": "UIAPrubyEeVmQ1AdUsTmPpEc",
-          "name": "補助プログラム2",
-          "description": "URB block labでよけロボのプログラムを作成するための補助プログラムで測定値をPCに送ってグラフを書かせたりするときに必要",
-          "info": [
-            [
-              "作った人",
-              "JF3RGS"
-            ]
-          ],
-          "board": "uiapduino-ch32v003",
-          "bin": "UIAPrubyEeVmQ1AdUsTmPpEc.bin",
-          "size": 16084,
-          "sha256": "cbcac577babcc347c308fc52f6a3eedf28170d41450ba178424476028fe3c4bb"
-        }
-      ]
-    }
+    
   ]
 }
