@@ -3183,15 +3183,15 @@ const SKETCHES = [
     note: 'センサーなしで試せるデモです。ボールを落としてはずませる計算をして、高さを <code>h[mm]:値</code> の形で送ります。' +
           '床に当たった時の <code>bounce</code> と、落とし直す時の <code>drop</code> は印になります。',
   },
-  {
-    id: 'HidGraph_NeoPixel',
-    label: 'HidGraph_NeoPixel（はずむボール＋NeoPixel の色）',
-    files: ['HidGraph_NeoPixel.ino', 'Hid.h', 'Hid.cpp'],
-    note: 'はずむボールと同じ計算を 4 倍のスローモーションで進めて高さを <code>h[mm]:値</code> の形で送り、NeoPixel（WS2812B）の色でも高さを見せます。' +
+//  {
+//    id: 'HidGraph_NeoPixel',
+//    label: 'HidGraph_NeoPixel（はずむボール＋NeoPixel の色）',
+//    files: ['HidGraph_NeoPixel.ino', 'Hid.h', 'Hid.cpp'],
+//    note: 'はずむボールと同じ計算を 4 倍のスローモーションで進めて高さを <code>h[mm]:値</code> の形で送り、NeoPixel（WS2812B）の色でも高さを見せます。' +
           '送る間隔は 50 ms のままです（1 m から床まで約 1.8 秒。「＋変化」で出る加速度は -613 mm/s2 あたり）。' +
           '床の 0 mm が青、1,000 mm が赤で、その間は 水色 → 緑 → 黄 と高さに比例して連続で変わります。<br>' +
           '配線: DIN → pin 8（PC6）※このピンに固定',
-  },
+//  },
   {
     id: 'HidGraph_HC-SR04',
     label: 'HidGraph_HC-SR04（超音波距離センサー）',
@@ -3200,15 +3200,15 @@ const SKETCHES = [
           '反射が返ってこなかった時は <code>nodata</code> を送り、印になります。<br>' +
           '配線: TRIG → PC1、ECHO → PC2',
   },
-  {
-    id: 'HidGraph_TOF_L1',
-    label: 'HidGraph_TOF_L1（TOF 距離センサー VL53L1X）',
-    files: ['HidGraph_TOF_L1.ino', 'Hid.h', 'Hid.cpp', 'VL53L1Xmin.h'],
-    note: 'VL53L1X（TOF 距離センサー）で測った距離を、100 ms ごとに <code>dist[mm]:値</code> の形で送ります。' +
+//  {
+//    id: 'HidGraph_TOF_L1',
+//    label: 'HidGraph_TOF_L1（TOF 距離センサー VL53L1X）',
+//    files: ['HidGraph_TOF_L1.ino', 'Hid.h', 'Hid.cpp', 'VL53L1Xmin.h'],
+//    note: 'VL53L1X（TOF 距離センサー）で測った距離を、100 ms ごとに <code>dist[mm]:値</code> の形で送ります。' +
           '測れなかった時は <code>nodata</code> を送り、印になります。' +
           'I2C は Wiremin を使い、センサーのライブラリは同じフォルダの <code>VL53L1Xmin.h</code> です。<br>' +
           '配線: SDA → PC1、SCL → PC2',
-  },
+//  },
 ];
 
 let sketch = SKETCHES[0];
